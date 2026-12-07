@@ -11,6 +11,7 @@
  */
 export function getFirst(array) {
   // TODO
+  return array[0];  
 }
 
 /**
@@ -26,6 +27,7 @@ export function getFirst(array) {
  */
 export function getLast(array) {
   // TODO
+  return array[array.length - 1];
 }
 
 /**
@@ -43,6 +45,13 @@ export function getLast(array) {
  */
 export function getFirstLast(array) {
   // TODO
+  if (array.length === 0) {
+    return [];
+  }
+  if (array.length === 1) {
+    return [...array];
+  }
+  return [array[0], array[array.length - 1]];
 }
 
 /**
@@ -60,6 +69,10 @@ export function getFirstLast(array) {
  */
 export function sharesFirstLetter(str1, str2) {
   // TODO
+  if (str1.length === 0 || str2.length === 0) {
+    return false;
+  }
+  return str1[0] === str2[0];
 }
 
 /**
@@ -75,6 +88,7 @@ export function sharesFirstLetter(str1, str2) {
  */
 export function quintuple(numbers) {
   // TODO
+  return numbers.map(n => n * 5);
 }
 
 /**
@@ -96,6 +110,12 @@ export function quintuple(numbers) {
  */
 export function pluralize(words) {
   // TODO
+  return words.map(word => {
+    if (word.endsWith("s")) {
+      return word + "es";
+    }
+    return word + "s";
+  });
 }
 
 /**
@@ -113,6 +133,7 @@ export function pluralize(words) {
  */
 export function countAttendance(attendance) {
   // TODO
+  return attendance.filter(Boolean).length;
 }
 
 /**
@@ -129,6 +150,12 @@ export function countAttendance(attendance) {
  */
 export function getLongestWord(sentence) {
   // TODO
+  if (sentence.length === 0) {
+    return null;
+  }
+  return sentence.reduce((longest, current) => {
+    return current.length > longest.length ? current : longest;
+  }, sentence[0]);
 }
 
 /**
@@ -146,6 +173,7 @@ export function getLongestWord(sentence) {
  */
 export function findSong(playlist, song) {
   // TODO
+  return playlist.indexOf(song);
 }
 
 /**
@@ -163,4 +191,12 @@ export function findSong(playlist, song) {
  */
 export function findSpy(map) {
   // TODO
+  for (let i = 0; i < map.length; i++) {
+    for (let j = 0; j < map[i].length; j++) {
+      if (map[i][j] === "spy") {
+        return [i, j];
+      }
+    }
+  }
+  return null;
 }
